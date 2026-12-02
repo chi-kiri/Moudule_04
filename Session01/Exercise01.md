@@ -2,28 +2,22 @@
 
 ## 1. Tại sao cần chọn kiến trúc trước khi bắt đầu dự án?
 
-Kiến trúc xác định cách tổ chức các thành phần, cách chúng giao tiếp và các nguyên tắc để phát triển hệ thống. Những quyết định này ảnh hưởng đến tốc độ xây dựng sản phẩm, khả năng sửa đổi, triển khai và mở rộng về sau. Nếu chọn cách tổ chức không phù hợp, khi số người dùng hoặc tính năng tăng lên, nhóm phát triển có thể phải sửa nhiều phần cùng lúc hoặc tốn công xây dựng lại hệ thống.
+Theo em, kiến trúc là cách mình sắp xếp các phần của hệ thống và quy định chúng làm việc với nhau như thế nào. Nếu chọn không phù hợp ngay từ đầu, lúc mới làm có thể chưa thấy vấn đề, nhưng khi thêm tính năng hoặc có nhiều người dùng hơn thì việc sửa code, triển khai và mở rộng sẽ khó hơn.
 
-Với startup cần ra mắt nhanh, nên ưu tiên kiến trúc đủ đơn giản để phát triển và triển khai, đồng thời tách rõ trách nhiệm giữa các phần để dễ điều chỉnh sau này. Việc chọn kiến trúc là cân nhắc giữa nhu cầu hiện tại, nguồn lực của nhóm và mục tiêu phát triển lâu dài.
+Với một startup, mục tiêu ra mắt sớm là quan trọng, nhưng cũng cần nghĩ đến việc sản phẩm sẽ thay đổi sau khi nhận phản hồi từ người dùng. Vì vậy, em sẽ chọn cách tổ chức đơn giản, dễ triển khai ở giai đoạn đầu và phân chia trách nhiệm rõ ràng để sau này dễ chỉnh sửa. Kiến trúc phù hợp giúp dự án vừa đáp ứng được nhu cầu hiện tại, vừa tránh tốn quá nhiều công sức khi phát triển tiếp.
 
-## 2. Các loại kiến trúc phần mềm
+## 2. Một số loại kiến trúc phần mềm
 
-1. Monolithic (đơn khối): Các chức năng được phát triển và triển khai trong một ứng dụng. Dễ bắt đầu và triển khai, nhưng có thể khó bảo trì khi hệ thống quá lớn.
-2. Layered Architecture (phân tầng): Chia hệ thống thành các tầng như giao diện, xử lý nghiệp vụ và truy cập dữ liệu. Mỗi tầng có trách nhiệm riêng, giúp code dễ hiểu và bảo trì.
-3. Microservices (vi dịch vụ): Chia hệ thống thành các dịch vụ theo chức năng nghiệp vụ, có thể triển khai và mở rộng độc lập. Đổi lại, việc giao tiếp, giám sát và quản lý dữ liệu giữa các dịch vụ phức tạp hơn.
-
-Một ứng dụng đơn khối vẫn có thể được tổ chức theo kiến trúc phân tầng; hai cách mô tả này không loại trừ nhau.
+- Monolithic (đơn khối): Các chức năng nằm trong một ứng dụng và thường được triển khai cùng nhau. Cách này dễ bắt đầu, nhưng khi ứng dụng lớn lên thì việc sửa và kiểm soát ảnh hưởng của thay đổi sẽ khó hơn.
+- Layered Architecture (phân tầng): Hệ thống được chia thành các tầng như giao diện, xử lý nghiệp vụ và truy cập dữ liệu. Mỗi tầng phụ trách một việc nên code dễ theo dõi hơn. Một ứng dụng Monolithic cũng có thể được tổ chức theo các tầng.
+- Microservices (vi dịch vụ): Hệ thống được chia thành nhiều dịch vụ theo từng chức năng nghiệp vụ. Mỗi dịch vụ có thể triển khai và mở rộng riêng, nhưng việc quản lý giao tiếp và dữ liệu giữa các dịch vụ phức tạp hơn.
 
 ## 3. Các thuộc tính chất lượng của phần mềm
 
-- Scalability (khả năng mở rộng): Khả năng đáp ứng khi số người dùng hoặc khối lượng công việc tăng lên.
-- Availability (tính sẵn sàng): Khả năng hệ thống duy trì hoạt động và phục vụ người dùng khi cần.
-- Maintainability (khả năng bảo trì): Mức độ dễ dàng khi tìm lỗi, sửa lỗi và thêm tính năng.
-- Reliability (tính tin cậy): Khả năng hệ thống thực hiện đúng chức năng một cách ổn định trong điều kiện đã xác định.
-- Security (tính bảo mật): Khả năng bảo vệ dữ liệu và ngăn truy cập trái phép.
-- Deployability (khả năng triển khai): Mức độ dễ dàng và an toàn khi đưa phiên bản mới vào sử dụng.
-- Resilience (khả năng chịu lỗi): Khả năng tiếp tục phục vụ hoặc phục hồi khi một bộ phận gặp sự cố.
-
-## Kết luận
-
-Kiến trúc phù hợp giúp startup ra mắt sản phẩm đúng thời điểm, dễ thay đổi theo phản hồi của người dùng và đáp ứng nhu cầu phát triển sau này. Không có một kiến trúc tốt nhất cho mọi dự án: cần ưu tiên những thuộc tính chất lượng quan trọng nhất trong từng giai đoạn và chấp nhận các đánh đổi tương ứng.
+- Scalability (khả năng mở rộng): Hệ thống có thể đáp ứng khi lượng người dùng hoặc công việc tăng lên.
+- Availability (tính sẵn sàng): Hệ thống có thể hoạt động và phục vụ người dùng khi họ cần.
+- Maintainability (khả năng bảo trì): Dễ tìm lỗi, sửa lỗi và bổ sung tính năng.
+- Reliability (tính tin cậy): Hệ thống thực hiện đúng chức năng và cho kết quả ổn định.
+- Security (tính bảo mật): Dữ liệu được bảo vệ, người không có quyền không thể truy cập tùy ý.
+- Resilience (khả năng chịu lỗi): Khi một phần gặp sự cố, hệ thống vẫn có thể tiếp tục hoạt động hoặc phục hồi.
+- Deployability (khả năng triển khai): Có thể đưa phiên bản mới lên môi trường sử dụng một cách thuận tiện và an toàn.
