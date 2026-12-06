@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS products (
+    id BIGINT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    stock_quantity INTEGER NOT NULL
+);
