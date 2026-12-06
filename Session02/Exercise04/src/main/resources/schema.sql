@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS orders (
+    id BIGINT PRIMARY KEY,
+    status VARCHAR(50) NOT NULL
+);

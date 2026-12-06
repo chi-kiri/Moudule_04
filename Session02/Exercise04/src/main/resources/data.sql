@@ -1,0 +1,2 @@
+INSERT INTO orders (id, status) VALUES (1, 'CREATED')
+ON CONFLICT (id) DO NOTHING;
