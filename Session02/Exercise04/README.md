@@ -16,10 +16,10 @@ Phản hồi khi không tìm thấy đơn hàng:
 
 ```json
 {
-  "timestamp": "2026-12-06T12:00:00Z",
+  "timestamp": "2024-03-20T10:00:00",
   "status": 404,
   "error": "Not Found",
-  "message": "Order not found: 999"
+  "message": "Order với ID 999 không tồn tại trên hệ thống!"
 }
 ```
 

@@ -18,11 +18,11 @@ class OrderControllerIntegrationTest {
 
     @Test
     void missingOrderReturnsStandardError() throws Exception {
-        mvc.perform(get("/api/v1/orders/9223372036854775807"))
+        mvc.perform(get("/api/v1/orders/999"))
             .andExpect(status().isNotFound())
             .andExpect(jsonPath("$.timestamp").isNotEmpty())
             .andExpect(jsonPath("$.status").value(404))
             .andExpect(jsonPath("$.error").value("Not Found"))
-            .andExpect(jsonPath("$.message").value("Order not found: 9223372036854775807"));
+            .andExpect(jsonPath("$.message").value("Order với ID 999 không tồn tại trên hệ thống!"));
     }
 }

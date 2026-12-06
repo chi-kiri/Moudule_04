@@ -1,7 +1,8 @@
 package com.example.orderservice.exception;
 
 import com.example.orderservice.dto.ApiResponseError;
-import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -27,7 +28,8 @@ public class GlobalExceptionHandler {
 
     private ResponseEntity<ApiResponseError> build(HttpStatus status, String message) {
         ApiResponseError body = new ApiResponseError(
-            Instant.now(), status.value(), status.getReasonPhrase(), message);
+            LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss")),
+            status.value(), status.getReasonPhrase(), message);
         return ResponseEntity.status(status).body(body);
     }
 }
