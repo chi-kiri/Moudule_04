@@ -1,0 +1,72 @@
+package com.example.apigateway;
+
+import com.sun.net.httpserver.HttpServer;
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.atomic.AtomicReference;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+class GatewayRoutingTest {
+    private static final AtomicReference<String> receivedPath = new AtomicReference<>();
+    private static final HttpServer customerServer = startCustomerServer();
+
+    @LocalServerPort
+    private int gatewayPort;
+
+    @DynamicPropertySource
+    static void upstream(DynamicPropertyRegistry registry) {
+        registry.add("spring.cloud.gateway.routes[0].uri",
+            () -> "http://localhost:" + customerServer.getAddress().getPort());
+    }
+
+    private static HttpServer startCustomerServer() {
+        try {
+            HttpServer server = HttpServer.create(new InetSocketAddress("localhost", 0), 0);
+            server.createContext("/api/v1/customers/", exchange -> {
+                receivedPath.set(exchange.getRequestURI().toString());
+                byte[] body = "{\"id\":1,\"fullName\":\"Nguyen Van A\",\"email\":\"a@example.com\"}"
+                    .getBytes(StandardCharsets.UTF_8);
+                exchange.getResponseHeaders().set("Content-Type", "application/json");
+                exchange.sendResponseHeaders(200, body.length);
+                try (var output = exchange.getResponseBody()) {
+                    output.write(body);
+                }
+            });
+            server.start();
+            return server;
+        } catch (IOException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
+    @AfterAll
+    static void stopUpstream() {
+        customerServer.stop(0);
+    }
+
+    @Test
+    void forwardsCustomerRequestAndKeepsPathAndQuery() throws Exception {
+        HttpRequest request = HttpRequest.newBuilder(
+            URI.create("http://localhost:" + gatewayPort + "/api/v1/customers/1?source=test"))
+            .GET().build();
+        HttpResponse<String> response = HttpClient.newHttpClient()
+            .send(request, HttpResponse.BodyHandlers.ofString());
+
+        assertEquals(200, response.statusCode());
+        assertEquals("/api/v1/customers/1?source=test", receivedPath.get());
+        assertEquals("{\"id\":1,\"fullName\":\"Nguyen Van A\",\"email\":\"a@example.com\"}", response.body());
+    }
+}
