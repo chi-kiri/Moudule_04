@@ -1,0 +1,37 @@
+### Tính hóa đơn: VAT 5%, tổng tiền 105000
+POST http://localhost:8081/api/v1/bill
+Content-Type: application/json
+
+{
+  "medicineTotal": 100000
+}
+
+### Sửa pharmacy.vat-rate=10 trong Git, commit và push trước khi gọi
+POST http://localhost:8081/actuator/refresh
+
+### Gọi lại: VAT 10%, tổng tiền 110000
+POST http://localhost:8081/api/v1/bill
+Content-Type: application/json
+
+{
+  "medicineTotal": 100000
+}
+
+### Kho tổng đang chạy: trả tồn kho mẫu
+GET http://localhost:8081/api/v1/medicines/1/stock
+
+### Tắt WarehouseServiceApplication, gọi request này 5 lần liên tiếp
+# Mỗi lần lỗi đều trả fallback với tồn kho cục bộ.
+# Log Pharmacy Service: warehouseCB: CLOSED -> OPEN
+GET http://localhost:8081/api/v1/medicines/1/stock
+
+### Lần thứ 6 trước khi hết 20 giây: HTTP 200, source LOCAL, stockQuantity 12
+# Không gọi kho tổng. Response có thông báo sử dụng tồn kho cục bộ.
+GET http://localhost:8081/api/v1/medicines/1/stock
+
+### Bật lại Warehouse Service, đợi hơn 20 giây, gọi 3 lần để kiểm tra hồi phục
+# Log: OPEN -> HALF_OPEN -> CLOSED
+GET http://localhost:8081/api/v1/medicines/1/stock
+
+### Khi kho tổng đang tắt và thuốc chưa có dữ liệu cục bộ: HTTP 503 rõ ràng
+GET http://localhost:8081/api/v1/medicines/99/stock
