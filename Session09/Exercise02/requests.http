@@ -1,0 +1,18 @@
+### Tính hóa đơn: VAT 5%, tổng tiền 105000
+POST http://localhost:8081/api/v1/bill
+Content-Type: application/json
+
+{
+  "medicineTotal": 100000
+}
+
+### Sửa pharmacy.vat-rate=10 trong Git, commit và push trước khi gọi
+POST http://localhost:8081/actuator/refresh
+
+### Gọi lại: VAT 10%, tổng tiền 110000
+POST http://localhost:8081/api/v1/bill
+Content-Type: application/json
+
+{
+  "medicineTotal": 100000
+}
