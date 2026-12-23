@@ -1,0 +1,38 @@
+### Khởi động Kafka và tạo Topic bằng start.ps1 hoặc start.sh, sau đó chạy PharmacyServiceApplication, InventoryServiceApplication và NotificationServiceApplication.
+POST http://localhost:8081/api/v1/orders
+Content-Type: application/json
+
+{
+  "medicineId": 1,
+  "quantity": 2
+}
+
+### Cùng medicineId: cùng Key, cùng Partition nếu số Partition giữ nguyên.
+POST http://localhost:8081/api/v1/orders
+Content-Type: application/json
+
+{
+  "medicineId": 1,
+  "quantity": 3
+}
+
+### Dữ liệu không hợp lệ: HTTP 400, không gửi Kafka.
+POST http://localhost:8081/api/v1/orders
+Content-Type: application/json
+
+{
+  "medicineId": 1,
+  "quantity": 0
+}
+
+### Chạy InventoryServiceApplication trước khi bán. Kiểm tra tồn kho ở Inventory Service.
+GET http://localhost:8082/api/v1/medicines
+
+### Danh sách đơn hàng đã xử lý
+GET http://localhost:8082/api/v1/orders
+
+### Sau khi gửi đơn hàng, kiểm tra:
+# Inventory Service (8082): log nhận OrderEvent, thêm orders và trừ stock.
+# Notification Service (8083): "Hóa đơn cho đơn hàng [orderId] đã được gửi tới khách hàng".
+# Hai log phải có cùng orderId với response từ Pharmacy Service.
+# Dùng verify-groups.ps1 để xem offset của inventory-group và notification-group.
