@@ -1,0 +1,26 @@
+### Khởi động Kafka và tạo Topic bằng start.ps1 hoặc start.sh, sau đó chạy PharmacyServiceApplication.
+POST http://localhost:8081/api/v1/orders
+Content-Type: application/json
+
+{
+  "medicineId": 1,
+  "quantity": 2
+}
+
+### Cùng medicineId: cùng Key, cùng Partition nếu số Partition giữ nguyên.
+POST http://localhost:8081/api/v1/orders
+Content-Type: application/json
+
+{
+  "medicineId": 1,
+  "quantity": 3
+}
+
+### Dữ liệu không hợp lệ: HTTP 400, không gửi Kafka.
+POST http://localhost:8081/api/v1/orders
+Content-Type: application/json
+
+{
+  "medicineId": 1,
+  "quantity": 0
+}
