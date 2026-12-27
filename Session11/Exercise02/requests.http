@@ -1,0 +1,27 @@
+### 1. Cache miss: trước khi gọi, xóa key medicines::1 nếu đã có
+GET http://localhost:8080/api/medicines/1
+
+### 2. Cache hit: không phát sinh SQL
+GET http://localhost:8080/api/medicines/1
+
+### 3. Cập nhật giá: key medicines::1 bị xóa ngay sau khi thành công
+PUT http://localhost:8080/api/medicines/1
+Content-Type: application/json
+
+{"price": 3500.00}
+
+### Kiểm tra bằng Redis CLI trước khi gọi bước 4:
+# docker compose exec redis redis-cli EXISTS medicines::1
+# docker compose exec redis redis-cli KEYS '*'
+
+### 4. Cache miss: SQL xuất hiện lại, giá mới 3500.00 được cache
+GET http://localhost:8080/api/medicines/1
+
+### 5. Gọi lại: cache hit, giá 3500.00
+GET http://localhost:8080/api/medicines/1
+
+### Giá không hợp lệ: HTTP 400, cache không bị xóa
+PUT http://localhost:8080/api/medicines/1
+Content-Type: application/json
+
+{"price": -1}
