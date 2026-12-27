@@ -1,0 +1,14 @@
+### 1. Kiểm tra tồn kho ban đầu: quantity = 1
+GET http://localhost:8080/api/v1/medicines/1
+
+### 2. Mô phỏng hai nhân viên cùng mua hộp thuốc cuối cùng
+PUT http://localhost:8080/api/v1/medicines/sell/1
+
+### 3. Chỉ một SUCCESS và một OUT_OF_STOCK, tồn kho còn 0
+GET http://localhost:8080/api/v1/medicines/1
+
+### 4. API bán cho một nhân viên; khi hết hàng trả HTTP 409
+PUT http://localhost:8080/api/v1/medicines/1/sell
+
+### Muốn thử lại từ tồn kho = 1 (chỉ dùng với DB bài tập):
+# docker compose exec postgres psql -U pharmacy -d pharmacy_db -c "UPDATE medicines SET quantity = 1 WHERE id = 1;"
