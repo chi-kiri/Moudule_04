@@ -1,0 +1,20 @@
+### 1. Tồn kho trước khi đặt hàng
+GET http://localhost:8081/api/inventory/1
+
+### 2. Đặt hàng, HTTP 202 khi Kafka xác nhận event
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{"productId":1,"quantity":2,"email":"customer@example.test"}
+
+### 3. Kiểm tra đơn hàng đã lưu (thay orderId từ response)
+GET http://localhost:8080/api/orders/{{orderId}}
+
+### 4. Kiểm tra tồn kho đã giảm 2 sau khi consumer xử lý
+GET http://localhost:8081/api/inventory/1
+
+### 5. Kiểm tra trạng thái xử lý kho
+GET http://localhost:8081/api/inventory/orders/{{orderId}}
+
+### Email được gửi vào Mailpit, mở http://localhost:8025 để xem.
+# Hai group: docker compose exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:29092 --list
