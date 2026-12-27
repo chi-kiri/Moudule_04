@@ -1,0 +1,23 @@
+### 1. Xem tồn kho ban đầu
+GET http://localhost:8080/api/stock/Panadol
+
+### 2. Nhập 100 hộp và gửi thông báo đến tất cả dashboard đang chạy
+POST http://localhost:8080/api/stock/imports
+Content-Type: application/json
+
+{"medicineName":"Panadol","quantity":100}
+
+### 3. Xác nhận tồn kho tăng 100
+GET http://localhost:8080/api/stock/Panadol
+
+### 4. Gửi thông báo trực tiếp giống ví dụ trong đề (không thay đổi tồn kho)
+POST http://localhost:8080/api/v1/alerts
+Content-Type: application/json
+
+{"topicListen":"pharmacy-alerts","type":"IMPORT","message":"Đã nhập 100 hộp Panadol"}
+
+### 5. Số lượng không hợp lệ: 400, không phát thông báo
+POST http://localhost:8080/api/stock/imports
+Content-Type: application/json
+
+{"medicineName":"Panadol","quantity":0}
