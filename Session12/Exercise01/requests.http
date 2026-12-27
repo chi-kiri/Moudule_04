@@ -1,0 +1,27 @@
+### Gọi lần đầu: đọc DB, lưu JSON vào Redis
+GET http://localhost:8080/api/products/1
+
+### Gọi lại cùng id: đọc Redis, không phát sinh SQL
+GET http://localhost:8080/api/products/1
+
+### Kiểm tra Redis (terminal tại thư mục Exercise01)
+# docker compose exec redis redis-cli GET products::1
+# docker compose exec redis redis-cli TTL products::1
+
+### Cập nhật sản phẩm: cache cũ biến mất
+PUT http://localhost:8080/api/products/1
+Content-Type: application/json
+
+{"name":"Tai nghe Bluetooth Pro","description":"Tai nghe không dây có chống ồn","imageUrl":"/images/headphones-pro.jpg"}
+
+### Kiểm tra key bị xóa trước GET tiếp theo
+# docker compose exec redis redis-cli EXISTS products::1
+
+### Đọc lại dữ liệu mới từ DB và lưu cache mới
+GET http://localhost:8080/api/products/1
+
+### Cache hit: thông tin mới
+GET http://localhost:8080/api/products/1
+
+### Không tìm thấy sản phẩm
+GET http://localhost:8080/api/products/999
