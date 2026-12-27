@@ -1,0 +1,11 @@
+### Lần 1: xóa medicines::1 trong Redis trước, sau đó gọi API
+GET http://localhost:8080/api/medicines/1
+
+### Lần 2: cùng id; không có SQL SELECT và không có CACHE MISS
+GET http://localhost:8080/api/medicines/1
+
+### id khác: phải truy vấn database lần đầu
+GET http://localhost:8080/api/medicines/2
+
+### Không có thuốc: trả 404, không lưu cache
+GET http://localhost:8080/api/medicines/999

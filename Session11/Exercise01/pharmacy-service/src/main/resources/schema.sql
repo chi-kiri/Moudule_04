@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS medicines (
+    id BIGINT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    unit VARCHAR(50) NOT NULL,
+    price NUMERIC(12, 2) NOT NULL
+);
