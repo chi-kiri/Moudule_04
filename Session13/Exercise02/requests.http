@@ -1,0 +1,20 @@
+### Register
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "hung",
+  "password": "secret123"
+}
+
+### Duplicate username
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "hung",
+  "password": "secret123"
+}
+
+### Test JWT locally
+GET http://localhost:8080/api/auth/test-token?username=hung

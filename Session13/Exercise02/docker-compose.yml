@@ -1,0 +1,19 @@
+name: session13-exercise01
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: identity_db
+      POSTGRES_USER: identity
+      POSTGRES_PASSWORD: identity123
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - identity-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U identity -d identity_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  identity-data:
